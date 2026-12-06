@@ -23,6 +23,7 @@ def clean_row(row):
         "team": row[1].strip(),
         "minutes": parse_minutes(row[2]),
         "fgm": parse_stat(row[3]),
+        "fga": parse_stat(row[4]),
         "tpm": parse_stat(row[5]),
         "tpa": parse_stat(row[6]),
         "pts": parse_stat(row[7]),
@@ -35,5 +36,18 @@ with open('sample_boxscore.csv', mode='r' , newline='' , encoding='utf-8' ) as f
     header = next(reader)
 
     for row in reader:
-        minutes_played = parse_minutes(row[2])
-        print(row[0], minutes_played)
+        cleaned = clean_row(row)
+        # print(cleaned)
+        print(f"{cleaned['player_name']}")
+
+def read_cities(path):
+    cities = []
+    with open(path, newline="", encoding="utf-8") as f:
+        reader = csv.reader(f)
+        next(reader)
+        for row in reader:
+            cities.append(row[0])
+        return cities
+
+result = read_cities("cities.csv")
+print(len(result))
