@@ -6,3 +6,15 @@ CREATE TABLE IF NOT EXISTS teams (
     name TEXT NOT NULL UNIQUE
 );
 
+CREATE TABLE IF NOT EXISTS player_stats (
+    id SERIAL PRIMARY KEY,
+    team_id INTEGER REFERENCES teams(id),
+    player_name TEXT NOT NULL,
+    minutes NUMERIC(5, 2),
+    points INTEGER,
+    rebounds INTEGER,
+    assists INTEGER,
+    steals INTEGER,
+    blocks INTEGER,
+    turnovers INTEGER
+);
