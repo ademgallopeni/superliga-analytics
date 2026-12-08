@@ -42,6 +42,12 @@ def read_boxscore(path):
             players.append(cleaned)
         return players
 
-players = read_boxscore('sample_boxscore.csv')
-print(len(players))
-print(players[0])
+def shooting_pct(made, attempted):
+    if attempted == 0:
+        return 0.0
+    return round(made / attempted, 3)
+
+def add_fg_pct(player):
+    pct = shooting_pct(player["fgm"], player["fga"])
+    player["fg_pct"] = pct
+    return player
