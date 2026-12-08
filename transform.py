@@ -31,23 +31,17 @@ def clean_row(row):
         "ast": parse_stat(row[9]),
     }
 
-with open('sample_boxscore.csv', mode='r' , newline='' , encoding='utf-8' ) as file:
-    reader = csv.reader(file)
-    header = next(reader)
 
-    for row in reader:
-        cleaned = clean_row(row)
-        # print(cleaned)
-        print(f"{cleaned['player_name']}")
-
-def read_cities(path):
-    cities = []
+def read_boxscore(path):
+    players = []
     with open(path, newline="", encoding="utf-8") as f:
         reader = csv.reader(f)
         next(reader)
         for row in reader:
-            cities.append(row[0])
-        return cities
+            cleaned = clean_row(row)
+            players.append(cleaned)
+        return players
 
-result = read_cities("cities.csv")
-print(len(result))
+players = read_boxscore('sample_boxscore.csv')
+print(len(players))
+print(players[0])
