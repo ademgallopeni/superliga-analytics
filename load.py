@@ -1,8 +1,12 @@
 import os
 import psycopg
 from dotenv import load_dotenv
+from transform import read_boxscore
 
 load_dotenv()
+
+players = read_boxscore("sample_boxscore.csv")
+
 
 with psycopg.connect(
     dbname=os.getenv("DB_NAME"),
@@ -12,7 +16,8 @@ with psycopg.connect(
     port=os.getenv("DB_PORT"),
 ) as conn:
     with conn.cursor() as cur:
-        cur.execute(
+        for player in players:
+            cur.execute(
     "INSERT INTO teams (name) VALUES (%s) ON CONFLICT (name) DO NOTHING;",
-    ("KB Bashkimi",)
+    (player["team"],)
 )
