@@ -25,6 +25,6 @@ with psycopg.connect(
             team_id = cur.fetchone()[0]
             print(player["player_name"], team_id)
             cur.execute(
-                "INSERT INTO player_stats (team_id, player_name, points) VALUES (%s, %s, %s);",
-                (team_id, player["player_name"], player["pts"])
+                "INSERT INTO player_stats (team_id, player_name, points, rebounds, assists) VALUES (%s, %s, %s, %s, %s);",
+                (team_id, player["player_name"], player["pts"], player["reb"], player["ast"])
             )
