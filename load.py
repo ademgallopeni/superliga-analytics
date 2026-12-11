@@ -18,6 +18,13 @@ with psycopg.connect(
     with conn.cursor() as cur:
         for player in players:
             cur.execute(
-    "INSERT INTO teams (name) VALUES (%s) ON CONFLICT (name) DO NOTHING;",
-    (player["team"],)
-)
+            "INSERT INTO teams (name) VALUES (%s) ON CONFLICT (name) DO NOTHING;",
+            (player["team"],)
+            )
+            cur.execute("SELECT id FROM teams WHERE name = %s;", (player["team"],))
+            team_id = cur.fetchone()[0]
+            print(player["player_name"], team_id)
+            cur.execute(
+                "INSERT INTO player_stats (team_id, player_name, points) VALUES (%s, %s, %s);",
+                (team_id, player["player_name"], player["pts"])
+            )
