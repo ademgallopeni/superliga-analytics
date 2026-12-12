@@ -33,5 +33,6 @@ CREATE TABLE IF NOT EXISTS player_stats (
     assists INTEGER,
     steals INTEGER,
     blocks INTEGER,
-    turnovers INTEGER
+    turnovers INTEGER,
+    UNIQUE (game_id, player_name)
 );
