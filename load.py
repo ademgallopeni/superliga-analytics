@@ -5,7 +5,7 @@ from transform import read_boxscore
 
 load_dotenv()
 
-players = read_boxscore("sample_boxscore.csv")
+players = read_boxscore("sample_game_1.csv")
 
 
 with psycopg.connect(
