@@ -4,3 +4,6 @@ RETURNING id;
 
 -- Look at the games table
 SELECT * FROM games;
+
+-- Sum of totals
+SELECT team_id, SUM(points) FROM player_stats GROUP BY team_id;
