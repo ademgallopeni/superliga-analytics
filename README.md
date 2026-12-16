@@ -8,9 +8,11 @@ A Python and PostgreSQL project that reads Kosovo Superliga basketball box score
 - Reads a box score from a CSV and cleans it (handles DNP entries and converts minutes like '34:24' into numbers)
 - Loads teams and player stat lines into PostgreSQL
 - Calculates shooting percentage from made and attempted shots
+- Creates a game row (teams, date, final score) and links every player stat line to it with `game_id`
 
 ## Known limitations
 - Running 'load.py' twice duplicates the player rows (a 'games' table is coming to fix this)
+- Game info (date, teams, score) is typed into `load.py`; a scraper will fill it in later
 
 ## Tech
 Python, PostgreSQL, (Flask coming later)
